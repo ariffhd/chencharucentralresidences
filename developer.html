@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chencharu Central Residences Developer — Evia Real Estate, Gamuda Land & Ho Lee Group | D27</title>
+<meta name="description" content="Chencharu Central Residences is developed by Evia Real Estate, Gamuda Land and Ho Lee Group — a consortium with a proven track record together on Gem Residences and OLA EC. Learn about their background and past projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #2d2d64;
+    --forest-deep: #1a1a3d;
+    --forest-mid: #3a3a78;
+    --gold: #0073aa;
+    --gold-light: #4fa8d8;
+    --gold-pale: #e6f1f8;
+    --cream: #f7f8fb;
+    --cream-dark: #eceef5;
+    --text-dark: #1a1a2e;
+    --text-mid: #3d3d4d;
+    --text-light: #73737f;
+    --text-faint: #a3a3ad;
+    --white: #ffffff;
+    --border: rgba(0,115,170,0.18);
+    --border-light: rgba(0,115,170,0.1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--text-dark); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+
+  /* ── TOP BAR ── */
+  .topbar { background: var(--forest-deep); color: var(--gold-light); font-size: 11px; letter-spacing: 0.12em; font-weight: 500; padding: 9px 40px; display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; }
+  .topbar a { color: var(--gold); text-decoration: none; }
+  .topbar-pulse { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4caf6e; margin-right: 8px; animation: pulse 2s infinite; vertical-align: middle; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+    nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-mark {
+    width: 40px; height: 40px;
+    background: var(--forest);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-mark span {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .logo-text { line-height: 1.2; }
+  .logo-text-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--forest);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .logo-text-sub {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    list-style: none;
+    flex-shrink: 0;
+  }
+  .nav-links li { position: relative; }
+  .nav-links li a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 12px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    height: 72px;
+    white-space: nowrap;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 12px; right: 12px;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+  .nav-links li a:hover { color: var(--forest); }
+  .nav-links li a:hover::after { transform: scaleX(1); }
+  .nav-links li a.active { color: var(--forest); }
+  .nav-links li a.active::after { transform: scaleX(1); }
+  .nav-links li.has-dropdown > a::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-right: 1.5px solid var(--gold);
+    border-bottom: 1.5px solid var(--gold);
+    transform: rotate(45deg);
+    margin-left: 4px;
+    margin-top: -3px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .nav-links li.has-dropdown > a::after { display: none; }
+  .nav-links li.has-dropdown:hover > a::before { transform: rotate(225deg); margin-top: 2px; }
+  .dropdown {
+    display: none;
+    position: absolute;
+    top: 72px; left: 0;
+    min-width: 220px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    z-index: 200;
+  }
+  .nav-links li.has-dropdown:hover .dropdown { display: block; }
+  .dropdown a {
+    display: block !important;
+    height: auto !important;
+    padding: 13px 20px !important;
+    font-size: 11px !important;
+    letter-spacing: 0.08em !important;
+    color: var(--text-mid) !important;
+    border-bottom: 1px solid var(--border-light);
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s !important;
+  }
+  .dropdown a:last-child { border-bottom: none; }
+  .dropdown a:hover { background: var(--cream) !important; color: var(--forest) !important; }
+  .dropdown a::after { display: none !important; }
+  .nav-cta {
+    background: var(--forest);
+    color: var(--gold-light) !important;
+    padding: 10px 18px !important;
+    height: auto !important;
+    line-height: normal !important;
+    font-size: 11px !important;
+    letter-spacing: 0.12em !important;
+    border: 1px solid transparent;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--forest-deep) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ── PAGE HERO ── */
+  .page-hero { background: linear-gradient(165deg, var(--forest-deep) 0%, #1a3a22 50%, #0f2a18 100%); padding: 80px 0 72px; position: relative; overflow: hidden; }
+  .page-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(0,115,170,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,115,170,0.03) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
+  .page-hero-inner { max-width: 1280px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 2; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; }
+  .breadcrumb a { font-size: 11px; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--gold); }
+  .breadcrumb-sep { font-size: 11px; color: rgba(255,255,255,0.2); }
+  .breadcrumb-current { font-size: 11px; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; }
+  .page-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .page-eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
+  .page-eyebrow span { font-size: 10px; letter-spacing: 0.22em; color: var(--gold); font-weight: 500; text-transform: uppercase; }
+  .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 5vw, 68px); font-weight: 300; color: var(--white); line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 20px; }
+  .page-hero h1 em { font-style: italic; color: var(--gold-light); }
+  .page-hero-desc { font-size: 16px; color: rgba(255,255,255,0.55); line-height: 1.8; max-width: 640px; font-weight: 300; }
+
+  /* ── SHARED SECTION ── */
+  .section { padding: 88px 0; }
+  .section-inner { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+  .section-label { font-size: 10px; letter-spacing: 0.28em; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+  .section-label::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+  .section-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 3.2vw, 44px); font-weight: 400; color: var(--forest); line-height: 1.15; margin-bottom: 18px; }
+  .section-h2 em { font-style: italic; color: var(--gold); }
+  .section-intro { font-size: 16px; color: var(--text-mid); line-height: 1.8; max-width: 760px; font-weight: 300; margin-bottom: 52px; }
+  .body-text { font-size: 15px; color: var(--text-mid); line-height: 1.85; font-weight: 300; margin-bottom: 16px; }
+  .h3-label { font-size: 9px; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-bottom: 10px; }
+  h3.sub-h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: var(--forest); margin-bottom: 16px; line-height: 1.25; }
+
+  /* ── CONSORTIUM INTRO ── */
+  .consortium { background: var(--white); }
+  .consortium-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); margin-bottom: 64px; }
+  .c-stat { background: var(--cream); padding: 28px 24px; }
+  .c-stat-n { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 300; color: var(--forest); line-height: 1; margin-bottom: 6px; }
+  .c-stat-label { font-size: 11px; letter-spacing: 0.1em; color: var(--text-light); text-transform: uppercase; font-weight: 400; }
+
+  /* ── DEVELOPER PROFILES ── */
+  .dev-profile { margin-bottom: 80px; padding-bottom: 80px; border-bottom: 1px solid var(--border); }
+  .dev-profile:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .dev-profile-grid { display: grid; grid-template-columns: 320px 1fr; gap: 64px; align-items: start; }
+  .dev-profile-grid.reverse { grid-template-columns: 1fr 320px; }
+  .dev-profile-grid.reverse .dev-identity { order: 2; }
+  .dev-profile-grid.reverse .dev-content { order: 1; }
+  .dev-identity { position: sticky; top: 100px; }
+  .dev-logo-box { background: var(--forest); padding: 32px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; min-height: 100px; }
+  .dev-logo-box img { max-height: 48px; width: auto; }
+  .dev-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--forest); margin-bottom: 8px; }
+  .dev-tagline { font-size: 13px; color: var(--text-light); font-weight: 300; line-height: 1.6; margin-bottom: 20px; }
+  .dev-facts { list-style: none; display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); }
+  .dev-fact { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border-light); font-size: 13px; }
+  .dev-fact:last-child { border-bottom: none; }
+  .dev-fact-label { color: var(--text-light); font-weight: 300; }
+  .dev-fact-value { color: var(--text-dark); font-weight: 500; text-align: right; }
+  .dev-content {}
+  .dev-section-title { font-size: 9px; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-bottom: 8px; margin-top: 32px; }
+  .dev-section-title:first-child { margin-top: 0; }
+  .dev-past-projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
+  .project-pill { background: var(--cream); border: 1px solid var(--border); padding: 14px 18px; }
+  .project-pill-name { font-size: 14px; font-weight: 500; color: var(--forest); margin-bottom: 4px; }
+  .project-pill-detail { font-size: 12px; color: var(--text-light); font-weight: 300; }
+  .highlight-box { background: var(--forest); padding: 24px 28px; margin-top: 24px; }
+  .highlight-box-text { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.75; font-weight: 300; font-style: italic; }
+  .highlight-box-text strong { color: var(--gold-light); font-weight: 500; font-style: normal; }
+
+  /* ── WHY CONSORTIUM ── */
+  .why-section { background: var(--forest-deep); }
+  .why-section .section-h2 { color: var(--white); }
+  .why-section .section-intro { color: rgba(255,255,255,0.55); }
+  .why-section .section-label { color: var(--gold); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(0,115,170,0.12); }
+  .why-card { background: rgba(255,255,255,0.03); padding: 36px 28px; position: relative; }
+  .why-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s; }
+  .why-card:hover::after { transform: scaleX(1); }
+  .why-number { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 300; color: rgba(0,115,170,0.15); line-height: 1; margin-bottom: 16px; }
+  .why-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: var(--white); margin-bottom: 12px; }
+  .why-text { font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.75; font-weight: 300; }
+
+  /* ── CTA STRIP ── */
+  .cta-strip { background: var(--cream-dark); padding: 72px 0; }
+  .cta-strip-inner { max-width: 1280px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+  .cta-strip-text h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 3vw, 38px); font-weight: 400; color: var(--forest); margin-bottom: 10px; }
+  .cta-strip-text p { font-size: 15px; color: var(--text-light); font-weight: 300; }
+  .btn-primary { background: var(--gold); color: var(--forest-deep); padding: 15px 36px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; display: inline-block; transition: background 0.2s, transform 0.15s; white-space: nowrap; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline-dark { border: 1px solid var(--border); color: var(--forest); padding: 14px 28px; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; display: inline-block; transition: border-color 0.2s, background 0.2s; }
+  .btn-outline-dark:hover { background: var(--forest); color: var(--gold-light); }
+  .btn-group { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--forest-deep); padding: 64px 0 0; border-top: 1px solid rgba(0,115,170,0.12); }
+  .footer-grid { max-width: 1280px; margin: 0 auto; padding: 0 40px 48px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px; border-bottom: 1px solid rgba(0,115,170,0.08); }
+  .footer-col-title { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(0,115,170,0.12); }
+  .footer-project-name { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; color: var(--white); letter-spacing: 0.06em; margin-bottom: 16px; }
+  .footer-details { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-details li { font-size: 12.5px; color: rgba(255,255,255,0.35); font-weight: 300; }
+  .footer-details li strong { color: rgba(255,255,255,0.55); font-weight: 400; }
+  .footer-dev-badges { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .footer-dev-badge { display: flex; align-items: center; padding: 10px 0; background: transparent; border: none; min-height: 48px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; font-weight: 300; transition: color 0.2s; letter-spacing: 0.04em; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-contact-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; font-size: 13px; color: rgba(255,255,255,0.4); font-weight: 300; }
+  .footer-bottom { max-width: 1280px; margin: 0 auto; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom-text { font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 0.06em; }
+  .footer-bottom-links { display: flex; gap: 20px; }
+  .footer-bottom-links a { font-size: 11px; color: rgba(255,255,255,0.25); text-decoration: none; letter-spacing: 0.06em; }
+  .footer-bottom-links a:hover { color: var(--gold); }
+
+  /* ── WHATSAPP FAB ── */
+  .whatsapp-fab { position: fixed; bottom: 28px; right: 28px; width: 54px; height: 54px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 24px rgba(37,211,102,0.35); z-index: 999; transition: transform 0.2s, box-shadow 0.2s; }
+  .whatsapp-fab:hover { transform: scale(1.08); box-shadow: 0 6px 32px rgba(37,211,102,0.45); }
+  .whatsapp-fab svg { width: 28px; height: 28px; fill: white; }
+
+  /* ── MOBILE STICKY BAR ── */
+  .mobile-sticky { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--forest-deep); border-top: 1px solid rgba(0,115,170,0.2); z-index: 200; grid-template-columns: repeat(4, 1fr); }
+  .mobile-sticky a { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 6px; text-decoration: none; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 500; border-right: 1px solid rgba(0,115,170,0.1); gap: 5px; transition: color 0.2s; }
+  .mobile-sticky a:last-child { border-right: none; }
+  .mobile-sticky a:hover { color: var(--gold); }
+  .mobile-sticky a span.ms-icon { font-size: 16px; }
+
+  @media (max-width: 768px) {
+    .mobile-sticky { display: grid; }
+    .topbar { padding: 8px 20px; font-size: 9px; }
+    .nav-inner { padding: 0 20px; }
+    .nav-links { display: none; }
+    .page-hero { padding: 60px 0 52px; }
+    .page-hero-inner { padding: 0 20px; }
+    .section-inner { padding: 0 20px; }
+    .section { padding: 60px 0; }
+    .consortium-stats { grid-template-columns: repeat(2, 1fr); }
+    .dev-profile-grid, .dev-profile-grid.reverse { grid-template-columns: 1fr; gap: 36px; }
+    .dev-profile-grid.reverse .dev-identity, .dev-profile-grid.reverse .dev-content { order: unset; }
+    .dev-identity { position: static; }
+    .dev-past-projects { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .cta-strip-inner { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; padding: 0 20px 40px; }
+    body { padding-bottom: 60px; }
+  }
+
+  /* ── MOBILE RESPONSIVE TABLES & OVERFLOW FIXES ── */
+  .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .table-wrap table{min-width:540px;}
+  @media(max-width:768px){
+    table{font-size:12px !important;}
+    table td,table th{padding:10px 8px !important;}
+    .two-col,.info-grid,.investment-grid,.loc-grid,.info-cards,.reg-grid,.inv-grid,.enbloc-grid,.mrt-grid,.mrt-cards,.dev-profile-grid,.dev-profile-grid.reverse,.calc-row,.project-grid,.lifestyle-grid{grid-template-columns:1fr !important;gap:24px !important;}
+    .hero-stats{grid-template-columns:repeat(2,1fr) !important;}
+    .psf-hero{padding:24px !important;}
+    .psf-value{font-size:36px !important;}
+    .psf-tier{flex-direction:column;gap:4px;align-items:flex-start !important;}
+    .calc-wrap{padding:24px 16px !important;}
+    .comparison-table,.data-table,.breakeven-table,.school-table,.details-table,.travel-table,.hours-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;}
+    .section-h2{font-size:clamp(22px,5vw,36px) !important;}
+    .reg-h2{font-size:clamp(24px,5vw,38px) !important;}
+    .page-hero h1{font-size:clamp(30px,7vw,52px) !important;}
+    .enbloc-stat-number{font-size:28px !important;}
+    .footer-grid{grid-template-columns:1fr !important;}
+    .trust-grid{grid-template-columns:1fr 1fr !important;}
+    .sitemap-grid{grid-template-columns:1fr !important;}
+    .contact-grid{grid-template-columns:1fr !important;}
+    .cta-strip-inner{grid-template-columns:1fr !important;}
+    .dev-cards{grid-template-columns:1fr !important;}
+    .nature-grid{grid-template-columns:1fr !important;}
+    .mrt-grid,.mrt-cards{grid-template-columns:1fr !important;}
+    .consortium-stats{grid-template-columns:1fr 1fr !important;}
+    .quick-contact{flex-direction:column !important;}
+    .qc-pill{width:100% !important;}
+    .reg-grid{grid-template-columns:1fr !important;}
+    .milestone-strip{flex-direction:column !important;}
+    .ms-item{border-right:none !important;border-bottom:1px solid rgba(0,115,170,0.1);}
+    .hero-content{grid-template-columns:1fr !important;gap:32px !important;padding:48px 20px 32px !important;}
+    .section-inner,.page-hero-inner,.legal-inner,.policy-wrap,.reg-grid,.cta-strip-inner{padding-left:20px !important;padding-right:20px !important;}
+    .topbar{padding:8px 16px !important;font-size:9px !important;gap:8px;}
+    .topbar div:first-child{display:none;}
+    .nav-inner{padding:0 16px !important;}
+    .nav-links{display:none !important;}
+    body{padding-bottom:64px;}
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://chencharucentralresidences.com.sg/developer.html#webpage",
+      "url": "https://chencharucentralresidences.com.sg/developer.html",
+      "name": "Chencharu Central Residences Developer - Evia Real Estate, Gamuda Land and Ho Lee Group | D27",
+      "description": "Chencharu Central Residences is developed by Evia Real Estate, Gamuda Land and Ho Lee Group. Learn about their background, past projects and why this consortium matters for buyers.",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "isPartOf": {
+        "@id": "https://chencharucentralresidences.com.sg/#website"
+      },
+      "about": {
+        "@id": "https://chencharucentralresidences.com.sg/#project"
+      },
+      "inLanguage": "en-SG",
+      "breadcrumb": {
+        "@id": "https://chencharucentralresidences.com.sg/developer.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://chencharucentralresidences.com.sg/developer.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Chencharu Central Residences",
+          "item": "https://chencharucentralresidences.com.sg/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Developer",
+          "item": "https://chencharucentralresidences.com.sg/developer.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chencharucentralresidences.com.sg/developer.html">
+  <meta property="og:title" content="Chencharu Central Residences Developer — Evia Real Estate, Gamuda Land & Ho Lee Group | D27">
+  <meta property="og:description" content="Chencharu Central Residences is developed by Evia Real Estate, Gamuda Land and Ho Lee Group. Learn about their background, past projects and why this consortium matters for buyers.">
+  <meta property="og:site_name" content="Chencharu Central Residences">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chencharu Central Residences Developer — Evia Real Estate, Gamuda Land & Ho Lee Group | D27">
+  <meta name="twitter:description" content="Chencharu Central Residences is developed by Evia Real Estate, Gamuda Land and Ho Lee Group. Learn about their background, past projects and why this consortium matters for buyers.">
+<style id="nav-extra">
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div><span class="topbar-pulse"></span>VIP Preview from 16 Jan 2027 &mdash; Launching 30 Jan 2027 &nbsp;|&nbsp; Showflat by Appointment</div>
+  <div>New Launch in D27 &nbsp;|&nbsp; <a href="tel:+6589623281">+65 8962 3281</a></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="https://chencharucentralresidences.com.sg/" class="nav-logo">
+      <div class="logo-mark" style="padding:5px;"><img src="chencharu-central-residences-logo-white.png" alt="Chencharu Central Residences logo" style="width:100%;height:100%;object-fit:contain;"></div>
+      <div class="logo-text">
+        <div class="logo-text-main">Chencharu Central Residences</div>
+        <div class="logo-text-sub">District 27 · Yishun · Singapore</div>
+      </div>
+    </a>
+        <ul class="nav-links">
+      <li><a href="https://chencharucentralresidences.com.sg/">Home</a></li>
+      <li class="has-dropdown">
+        <a href="https://chencharucentralresidences.com.sg/developer.html" class="active">Project</a>
+        <div class="dropdown">
+          <a href="https://chencharucentralresidences.com.sg/developer.html">Developer</a>
+          <a href="https://chencharucentralresidences.com.sg/location-map.html">Location Map</a>
+          <a href="https://chencharucentralresidences.com.sg/site-plan.html">Site Plan</a>
+          <a href="https://chencharucentralresidences.com.sg/floor-plan.html">Floor Plan</a>
+        </div>
+      </li>
+      <li><a href="https://chencharucentralresidences.com.sg/gallery.html">Gallery</a></li>
+      <li><a href="https://chencharucentralresidences.com.sg/pricing.html">Pricing</a></li>
+      <li class="has-dropdown">
+        <a href="https://chencharucentralresidences.com.sg/stamp-duty.html">Financing</a>
+        <div class="dropdown">
+          <a href="https://chencharucentralresidences.com.sg/stamp-duty.html">Stamp Duty</a>
+          <a href="https://chencharucentralresidences.com.sg/payment-scheme.html">Payment Scheme</a>
+          <a href="https://chencharucentralresidences.com.sg/housing-loan-information.html">Housing Loan Information</a>
+        </div>
+      </li>
+      <li><a href="https://chencharucentralresidences.com.sg/showflat.html" class="nav-cta">Book Appointment</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="https://chencharucentralresidences.com.sg/">Chencharu Central Residences</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current">Developer</span>
+    </div>
+    <div class="page-eyebrow">
+      <div class="page-eyebrow-line"></div>
+      <span>The Developer Consortium</span>
+    </div>
+    <h1>Evia Real Estate · Gamuda Land · <em>Ho Lee Group</em></h1>
+    <p class="page-hero-desc"><a href="https://chencharucentralresidences.com.sg/" style="color:var(--gold-light);text-decoration:underline;">Chencharu Central Residences</a> is jointly developed by Evia Real Estate, Gamuda Land and Ho Lee Group — a consortium that committed S$1.01 billion to the Chencharu Close Government Land Sales site, and one that has already worked together before.</p>
+  </div>
+</section>
+
+<!-- CONSORTIUM INTRO -->
+<section class="section consortium">
+  <div class="section-inner">
+    <div class="section-label">The Consortium</div>
+    <h2 class="section-h2">Three Developers. <em>One Landmark Project.</em></h2>
+    <p class="section-intro">Evia Real Estate, Gamuda Land and Ho Lee Group forming a joint venture for Chencharu Central Residences is not a first-time pairing. Evia and Gamuda Land have partnered twice before in Singapore — on Gem Residences and OLA Executive Condominium — with Ho Lee Group's construction arm involved in delivering OLA. Each developer brings a distinct capability to Chencharu Central Residences.</p>
+    <p class="body-text" style="margin-bottom:32px;">The consortium was officially awarded the Chencharu Close GLS site on 26 September 2025, with stakes held as Gamuda (Singapore) 50%, Evia MCS 30% and H108 (a Ho Lee Group entity) 20%.</p>
+
+    <div class="consortium-stats">
+      <div class="c-stat">
+        <div class="c-stat-n">S$1.01B</div>
+        <div class="c-stat-label">GLS tender price — S$980 psf ppr</div>
+      </div>
+      <div class="c-stat">
+        <div class="c-stat-n">875</div>
+        <div class="c-stat-label">Residential units, integrated with retail, hawker &amp; bus interchange</div>
+      </div>
+      <div class="c-stat">
+        <div class="c-stat-n">2nd</div>
+        <div class="c-stat-label">Time Evia Real Estate and Gamuda Land have partnered in Singapore</div>
+      </div>
+      <div class="c-stat">
+        <div class="c-stat-n">3</div>
+        <div class="c-stat-label">Developers in the joint venture</div>
+      </div>
+    </div>
+
+    <!-- EVIA REAL ESTATE -->
+    <div class="dev-profile" id="evia">
+      <div class="dev-profile-grid">
+        <div class="dev-identity">
+          <div class="dev-name">Evia Real Estate</div>
+          <div class="dev-tagline">A Singapore-based developer and fund manager active across residential, commercial and industrial real estate since 2010.</div>
+          <ul class="dev-facts">
+            <li class="dev-fact"><span class="dev-fact-label">Founded</span><span class="dev-fact-value">2010</span></li>
+            <li class="dev-fact"><span class="dev-fact-label">Headquarters</span><span class="dev-fact-value">350 Orchard Road, Shaw House</span></li>
+            <li class="dev-fact"><span class="dev-fact-label">Focus</span><span class="dev-fact-value">Residential, Commercial, Fund Management</span></li>
+            <li class="dev-fact"><span class="dev-fact-label">Prior JV with Gamuda</span><span class="dev-fact-value">Gem Residences, OLA EC</span></li>
+            <li class="dev-fact"><span class="dev-fact-label">Role in CCR</span><span class="dev-fact-value">Co-developer (30% stake, as Evia MCS)</span></li>
+          </ul>
+        </div>
+        <div class="dev-content">
+          <div class="dev-section-title">About Evia Real Estate</div>
+          <p class="body-text">Evia Real Estate has been active across Singapore real estate since 2010, with project management, marketing, asset management and investment teams operating in-house. Its portfolio spans residential, commercial and industrial projects, alongside a fund management arm.</p>
+          <p class="body-text">Evia's most relevant track record for Chencharu Central Residences is its repeated partnership with Gamuda Land: the two co-developed Gem Residences (578 units, Toa Payoh, alongside Maxdin) and OLA Executive Condominium (548 units, Anchorvale), with Ho Lee Group also part of the OLA consortium. Both projects achieved strong sales and were delivered to completion.</p>
+
+          <div class="dev-section-title">Why This Matters for Chencharu Central Residences</div>
+          <p class="body-text">This is not a first-time consortium assembled for a single land tender. Evia and Gamuda Land have delivered two prior Singapore projects together, and Ho Lee Group joined them on the most recent one (OLA EC). Chencharu Central Residences continues a working relationship with a track record of delivery, rather than starting one from scratch.</p>
+
+          <div class="dev-section-title">Selected Past Projects</div>
+          <div class="dev-past-projects">
+            <div class="project-pill">
+              <div class="project-pill-name">Gem Residences</div>
+              <div class="project-pill-detail">Toa Payoh · 578 units · with Gamuda Land &amp; Maxdin · fully sold ahead of handover</div>
+            </div>
+            <div class="project-pill">
+              <div class="project-pill-name">OLA Executive Condominium</div>
+              <div class="project-pill-detail">Anchorvale · 548 units · with Gamuda Land &amp; Ho Lee Group · completed 2023/24</div>
+            </div>
+          </div>
+
+          <div class="highlight-box">
+            <div class="highlight-box-text">Evia Real Estate and Gamuda Land's third Singapore project together, and the second with Ho Lee Group in the mix — <strong>a consortium with a working history</strong>, not an untested pairing.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAMUDA LAND -->
+    <div class="dev-profile" id="gamuda">
+      <div class="dev-profile-grid reverse">
+        <div class="dev-identity">
+          <div class="dev-name">Gamuda Land</div>
+          <div class="dev-tagline">The property arm of Malaysia's Gamuda Berhad, active in Singapore since around 2015 with a track record in large-scale township and mixed-use development.</div>
+          <ul class="dev-facts">
+            <li class="dev-fact"><span class="dev-fact-label">Parent</span><span class="dev-fact-value">Gamuda Berhad (Malaysia, listed)</span></li>
+            <li class="dev-fact"><span class="dev-fact-label">Singapore since</span><span class="dev-fact-value">~2015</span></li>
+            <li class="dev-fact"><span class="dev-fact-label">Consortium stake</span><span class="dev-fact-value">50% (Gamuda Singapore)</span></li>
+            <li class="dev-fact"><span class="dev-fact-label">Speciality</span><span class="dev-fact-value">Townships, mixed-use masterplanning</span></li>
+            <li class="dev-fact"><span class="dev-fact-label">Role in CCR</span><span class="dev-fact-value">Lead co-developer</span></li>
+          </ul>
+        </div>
+        <div class="dev-content">
+          <div class="dev-section-title">About Gamuda Land</div>
+          <p class="body-text">Gamuda Land is the property development arm of Gamuda Berhad, a Malaysia-listed infrastructure and construction group. Since entering Singapore, Gamuda Land has completed two residential projects — Gem Residences and OLA Executive Condominium — both in partnership with Evia Real Estate, with a combined gross development value reported at around S$1.35 billion.</p>
+          <p class="body-text">Gamuda's Singapore construction arm separately handles civil infrastructure work for LTA, including Cross Island Line contracts — giving the group direct visibility into the transport projects (like the North-South Corridor) that shape value around sites such as Chencharu.</p>
+
+          <div class="dev-section-title">Why Gamuda Land Matters for Chencharu Central Residences</div>
+          <p class="body-text">Chencharu Central Residences is Gamuda Land's largest Singapore residential undertaking to date, and its first mixed-use site integrated with public transport infrastructure (a bus interchange) rather than just a retail podium. Gamuda Land holds the largest single stake in the consortium (50%, via Gamuda Singapore), making it the lead co-developer on execution.</p>
+
+          <div class="dev-section-title">Selected Past Projects</div>
+          <div class="dev-past-projects">
+            <div class="project-pill">
+              <div class="project-pill-name">Gem Residences</div>
+              <div class="project-pill-detail">Toa Payoh · 578 units · with Evia Real Estate &amp; Maxdin · fully sold ahead of handover</div>
+            </div>
+            <div class="project-pill">
+              <div class="project-pill-name">OLA Executive Condominium</div>
+              <div class="project-pill-detail">Anchorvale · 548 units · with Evia Real Estate &amp; Ho Lee Group</div>
+            </div>
+          </div>
+
+          <div class="highlight-box">
+            <div class="highlight-box-text">Gamuda Land holds the largest stake in the Chencharu Central Residences consortium (50%) — <strong>its biggest Singapore project to date</strong>, and the first integrated with a public bus interchange rather than a shopping mall alone.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HO LEE GROUP -->
+    <div class="dev-profile" id="holee">
+      <div class="dev-profile-grid">
+        <div class="dev-identity">
+          <div class="dev-name">Ho Lee Group</div>
+          <div class="dev-tagline">A long-established Singapore construction and property group, grouped together in 1996, bringing deep local execution experience to the consortium.</div>
+          <ul class="dev-facts">
+            <li class="dev-fact"><span class="dev-fact-label">Group formed</span><span class="dev-fact-value">1996</span></li>
+            <li class="dev-fact"><span class="dev-fact-label">Subsidiaries</span><span class="dev-fact-value">Ho Lee Construction, Wee Poh Construction, Ho Lee Machinery</span></li>
+            <li class="dev-fact"><span class="dev-fact-label">Consortium stake</span><span class="dev-fact-value">20% (via H108)</span></li>
+            <li class="dev-fact"><span class="dev-fact-label">Speciality</span><span class="dev-fact-value">Building construction, DfMA &amp; PPVC</span></li>
+            <li class="dev-fact"><span class="dev-fact-label">Role in CCR</span><span class="dev-fact-value">Co-developer</span></li>
+          </ul>
+        </div>
+        <div class="dev-content">
+          <div class="dev-section-title">About Ho Lee Group</div>
+          <p class="body-text">Ho Lee Group is a Singapore construction conglomerate whose subsidiaries — Ho Lee Construction, Wee Poh Construction and Ho Lee Machinery — cover general building construction and specialised works, including Design for Manufacturing and Assembly (DfMA) and Prefabricated Prefinished Volumetric Construction (PPVC) systems.</p>
+          <p class="body-text">Ho Lee Group was part of the consortium behind OLA Executive Condominium in Anchorvale, alongside Evia Real Estate and Gamuda Land — the same trio now developing Chencharu Central Residences, with Wee Poh Construction named as a main contractor on that project.</p>
+
+          <div class="dev-section-title">Why Ho Lee Group Matters for Chencharu Central Residences</div>
+          <p class="body-text">Chencharu Central Residences is a mixed-use development with real construction complexity — a retail podium, hawker centre and bus interchange built beneath residential towers. Ho Lee Group's construction background, and its prior delivery role on OLA EC with these same partners, brings hands-on execution capability to a consortium that otherwise focuses on development and fund management.</p>
+
+          <div class="dev-section-title">Selected Past Projects</div>
+          <div class="dev-past-projects">
+            <div class="project-pill">
+              <div class="project-pill-name">OLA Executive Condominium</div>
+              <div class="project-pill-detail">Anchorvale · 548 units · co-developer, with Wee Poh Construction as contractor</div>
+            </div>
+            <div class="project-pill">
+              <div class="project-pill-name">Tengah Garden Walk EC (C1 &amp; C2)</div>
+              <div class="project-pill-detail">Construction works</div>
+            </div>
+          </div>
+
+          <div class="highlight-box">
+            <div class="highlight-box-text">Ho Lee Group's subsidiaries have delivered HDB and EC construction contracts for decades — <strong>construction depth that complements</strong> Evia's and Gamuda Land's development and masterplanning strengths.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONSULTANT TEAM -->
+<section class="section" style="background:var(--cream);">
+  <div class="section-inner">
+    <div class="section-label">The Project Team</div>
+    <h2 class="section-h2">Chencharu Central Residences <em>Consultant Team</em></h2>
+    <p class="section-intro">Beyond the developer consortium, Chencharu Central Residences's design team is confirmed as follows. The main contractor has not yet been announced.</p>
+    <div class="dev-cards">
+      <div class="dev-card">
+        <div class="dev-card-name">P&amp;T Consultants</div>
+        <div class="dev-card-text">Architect. One of Asia's longest-established architectural practices, responsible for the overall design and massing of Chencharu Central Residences's 11 blocks.</div>
+      </div>
+      <div class="dev-card">
+        <div class="dev-card-name">Tinderbox</div>
+        <div class="dev-card-text">Landscape Architect. Leads the landscaping and grounds design across the development's facilities and communal spaces.</div>
+      </div>
+      <div class="dev-card">
+        <div class="dev-card-name">Index Design</div>
+        <div class="dev-card-text">Interior Design. Responsible for the interior design language across the residential units and shared facilities.</div>
+      </div>
+      <div class="dev-card">
+        <div class="dev-card-name">Main Contractor</div>
+        <div class="dev-card-text">Not yet announced. Given Ho Lee Group's construction subsidiaries (Ho Lee Construction, Wee Poh Construction) are part of the consortium, in-house delivery is plausible but unconfirmed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY THIS CONSORTIUM -->
+<section class="section why-section">
+  <div class="section-inner">
+    <div class="section-label">Why It Matters</div>
+    <h2 class="section-h2">What the Consortium Means <em>for Buyers</em></h2>
+    <p class="section-intro">Three developers committing S$1.01 billion to a single mixed-use site, with a working history between them, is not a routine transaction — and it carries direct implications for buyers considering Chencharu Central Residences.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-number">01</div>
+        <div class="why-title">Proven Partnership</div>
+        <div class="why-text">Evia Real Estate and Gamuda Land are on their third Singapore project together, with Ho Lee Group involved on the second (OLA EC) and now a third (Chencharu). This is a consortium with a track record of delivering what they start.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">02</div>
+        <div class="why-title">Execution Capability</div>
+        <div class="why-text">Ho Lee Group's construction subsidiaries bring hands-on building experience to a consortium that otherwise focuses on development and fund management — relevant given the construction complexity of a mixed-use site with an integrated bus interchange and hawker centre.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">03</div>
+        <div class="why-title">Market Conviction</div>
+        <div class="why-text">A land price of S$980 psf ppr — higher than the S$885 psf ppr paid for Tampines Avenue 11 — reflects the consortium's conviction in the scarcity value of a mixed-use GLS site in a brand-new housing estate.</div>
+      </div>
+    </div>
+    <div style="margin-top:32px;display:flex;gap:24px;flex-wrap:wrap;">
+        <a href="https://chencharucentralresidences.com.sg/chencharu-central-residences-vs-lentor-modern.html" style="font-size:13px;color:var(--forest);font-weight:500;text-decoration:none;border-bottom:1px solid var(--gold);">Compare with Lentor Modern &rarr;</a>
+        <a href="https://chencharucentralresidences.com.sg/pricing.html" style="font-size:13px;color:var(--forest);font-weight:500;text-decoration:none;border-bottom:1px solid var(--gold);">How the land cost shapes pricing &rarr;</a>
+        <a href="https://chencharucentralresidences.com.sg/faq.html" style="font-size:13px;color:var(--forest);font-weight:500;text-decoration:none;border-bottom:1px solid var(--gold);">Developer &amp; project FAQ &rarr;</a>
+      </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <div class="cta-strip-inner">
+    <div class="cta-strip-text">
+      <h2>Book Your Chencharu Central Residences Showflat Appointment</h2>
+      <p>Register your interest ahead of the 16 January 2027 VIP preview. Direct developer price — no commission payable.</p>
+    </div>
+    <div class="btn-group">
+      <a href="https://chencharucentralresidences.com.sg/showflat.html" class="btn-primary">Book Appointment</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-col-title">Chencharu Central Residences</div>
+      <div class="footer-project-name">Chencharu Central Residences</div>
+      <ul class="footer-details">
+        <li><strong>Developer:</strong> Evia Real Estate · Gamuda Land · Ho Lee Group (Joint Venture)</li>
+        <li><strong>Developer's Address:</strong> TBC — confirm the JV's registered correspondence address</li>
+        <li><strong>Housing Developer's Licence No.:</strong> C1561 (issue date TBC — confirm with developer)</li>
+        <li><strong>Project Account:</strong> TBC — confirm Project Account bank details with developer</li>
+        <li><strong>Tenure:</strong> 99-Year Leasehold from 24 Dec 2025</li>
+        <li><strong>Type:</strong> Mixed-Use Development (Residential &amp; Commercial)</li>
+        <li><strong>Total Units:</strong> 875</li>
+        <li><strong>VIP Preview:</strong> 16 January 2027</li>
+        <li><strong>Launch:</strong> 30 January 2027</li>
+        <li><strong>Expected TOP:</strong> TBA</li>
+      </ul>
+    </div>
+    <div>
+            <div class="footer-col-title">Proudly Developed By</div>
+      <div class="footer-dev-badges">
+        <div class="footer-dev-badge">Evia Real Estate</div>
+        <div class="footer-dev-badge">Gamuda Land</div>
+        <div class="footer-dev-badge">Ho Lee Group</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Site Links</div>
+      <ul class="footer-links">
+        <li><a href="https://chencharucentralresidences.com.sg/">Home</a></li>
+        <li><a href="https://chencharucentralresidences.com.sg/developer.html">Developer</a></li>
+        <li><a href="https://chencharucentralresidences.com.sg/location-map.html">Location Map</a></li>
+        <li><a href="https://chencharucentralresidences.com.sg/site-plan.html">Site Plan</a></li>
+        <li><a href="https://chencharucentralresidences.com.sg/floor-plan.html">Floor Plan</a></li>
+        <li><a href="https://chencharucentralresidences.com.sg/gallery.html">Gallery</a></li>
+        <li><a href="https://chencharucentralresidences.com.sg/pricing.html">Pricing</a></li>
+        <li><a href="https://chencharucentralresidences.com.sg/showflat.html">Showflat</a></li>
+        <li><a href="https://chencharucentralresidences.com.sg/contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact Us</div>
+      <div class="footer-contact-item">Showflat location: TBC — confirm with developer ahead of 16 Jan 2027 preview</div>
+      <div class="footer-contact-item">By Appointment</div>
+      <div class="footer-contact-item"><a href="tel:+6589623281" style="color:var(--gold);text-decoration:none;">+65 8962 3281</a></div>
+      <div class="footer-contact-item"><a href="mailto:sales@chencharucentralresidences.com.sg" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:13px;">sales@chencharucentralresidences.com.sg</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-text">Copyright © 2026 Chencharu Central Residences · Evia Real Estate · Gamuda Land · Ho Lee Group · +65 8962 3281</div>
+    <div class="footer-bottom-links">
+      <a href="https://chencharucentralresidences.com.sg/sitemap.html">Sitemap</a>
+      <a href="https://chencharucentralresidences.com.sg/disclaimer.html">Disclaimer</a>
+      <a href="https://chencharucentralresidences.com.sg/privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <div style="max-width:1280px;margin:0 auto;padding:0 40px 20px;font-size:10px;color:rgba(255,255,255,0.18);letter-spacing:0.04em;">Marketing by Ariff H.D. · PropNex Realty Pte Ltd · CEA Reg No. R059423J</div>
+</footer>
+
+<!-- WHATSAPP FAB -->
+<a href="https://wa.me/6589623281?text=Hi%2C%20I%27m%20interested%20in%20Chencharu%20Central%20Residences" class="whatsapp-fab" target="_blank">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- MOBILE STICKY BAR -->
+<div class="mobile-sticky">
+  <a href="https://chencharucentralresidences.com.sg/floor-plan.html"><span class="ms-icon">📐</span>Floor Plans</a>
+  <a href="https://chencharucentralresidences.com.sg/pricing.html"><span class="ms-icon">💰</span>Price List</a>
+  <a href="https://chencharucentralresidences.com.sg/#inventory"><span class="ms-icon">📊</span>Balance Units</a>
+  <a href="https://wa.me/6589623281" style="background:rgba(37,211,102,0.1);color:#4caf6e;"><span class="ms-icon">💬</span>WhatsApp</a>
+</div>
+
+</body>
+</html>
